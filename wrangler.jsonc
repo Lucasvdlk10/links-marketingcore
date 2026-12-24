@@ -61,6 +61,7 @@
   "kv_namespaces": [
     {
     "binding": "LINKS",
+      "id": "8abd86907fcf4bbc906260b86557b27f",
     },
   ],
   // User-supplied images (QR logos, avatars); D1 rows store only the serving
@@ -84,6 +85,7 @@
     {
       "binding": "DB",
     "database_name": "links-marketingcore",
+      "database_id": "d3c69680-6a09-4021-9fe9-1a61d4f74921",
       "migrations_dir": "migrations",
     },
   ],
