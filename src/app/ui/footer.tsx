@@ -6,7 +6,6 @@ import { CookieSettingsButton } from "./consent-banner";
 import { Moon, Sun } from "./icons";
 import { Logo } from "./logo";
 import { SUPPORT_EMAIL } from "@/shared/support";
-import { BUSINESS } from "@/shared/business";
 
 export const GITHUB_URL = "https://github.com/baronunread/rdyrct";
 export { SUPPORT_EMAIL };
@@ -425,7 +424,7 @@ export function Footer({ featured = false }: { featured?: boolean }) {
         <div className="mt-8 grid grid-cols-[1fr_auto] items-center gap-y-4 border-t border-border pt-6 text-xs sm:mt-10 sm:flex sm:justify-between sm:gap-3">
           <div className="flex items-center gap-x-2 max-sm:flex-col max-sm:items-start max-sm:gap-y-2">
             <span>
-              © {new Date().getFullYear()} {BUSINESS.name} · P.IVA {BUSINESS.vatNumber}
+              © 2027 Marketing Core · Feito com ❤️ por Marketing Core
             </span>
             {featured && (
               <>
