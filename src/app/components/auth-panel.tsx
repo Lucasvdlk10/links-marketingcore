@@ -21,6 +21,23 @@ export function AuthPanel({ children, className }: { children: ReactNode; classN
           <Logo />
         </Link>
         {children}
+        <p className="flex items-center justify-center gap-1.5 pt-1 text-center text-xs text-muted">
+          <span>© 2027 · desenvolvido por</span>
+          <a
+            href="https://marketingcore.com.br"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1 font-semibold text-text hover:text-accent"
+          >
+            <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"
+                fill="currentColor"
+              />
+            </svg>
+            Marketing Core
+          </a>
+        </p>
       </div>
     </div>
   );
