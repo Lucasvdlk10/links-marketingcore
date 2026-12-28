@@ -17,7 +17,7 @@ export function AuthPanel({ children, className }: { children: ReactNode; classN
           className,
         )}
       >
-        <Link to="/" aria-label="rdyrct home" data-setup-logo className="self-center text-base">
+        <Link to="/" aria-label="Marketing Core Links" data-setup-logo className="self-center text-base">
           <Logo />
         </Link>
         {children}

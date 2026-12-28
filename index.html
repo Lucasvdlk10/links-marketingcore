@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>rdyrct - URL shortener and QR code generator</title>
+    <title>Marketing Core Links</title>
     <meta
       name="description"
-      content="URL shortener and QR code generator for teams: branded short links on your own domain, custom QR codes, and privacy-friendly click analytics."
+      content="Marketing Core Links: encurtador de links e gerador de QR codes para equipes, com links curtos no seu próprio domínio, QR codes personalizados e analytics de cliques sem armazenar IP."
     />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <!-- rdyrct.com only -->
@@ -398,6 +398,52 @@
         </nav>
       </div>
       <!-- /rdyrct.com only -->
+      <!-- Página pública mínima desta cópia (Marketing Core Links), legível
+           sem JavaScript. O React substitui este bloco ao montar; nas rotas
+           do app o Worker esvazia a raiz antes de entregar o HTML. -->
+      <main
+        style="min-height: 100dvh; display: grid; place-items: center; padding: 24px; box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--text, #2a2733)"
+      >
+        <div style="max-width: 560px; text-align: center">
+          <p style="font-weight: 800; letter-spacing: 0.04em; margin: 0 0 8px">
+            Marketing Core <span style="color: #745ab8">Links</span>
+          </p>
+          <h1 style="font-size: clamp(1.9rem, 5vw, 2.7rem); line-height: 1.12; margin: 0 0 16px">
+            Links curtos e QR codes com a sua marca.
+          </h1>
+          <p style="line-height: 1.6; color: var(--muted, #544f61); margin: 0 0 16px">
+            O Marketing Core Links é o encurtador de links e gerador de QR codes da Marketing
+            Core para equipes: links curtos no seu próprio domínio, QR codes personalizados,
+            campanhas com UTM e analytics de cliques que não armazenam endereço IP.
+          </p>
+          <ul
+            style="text-align: left; line-height: 1.7; color: var(--muted, #544f61); margin: 0 auto 28px; max-width: 440px"
+          >
+            <li>Links curtos com domínio próprio e slugs escolhidos por você</li>
+            <li>QR codes personalizados para campanhas e materiais impressos</li>
+            <li>Cliques por país, origem, dispositivo e horário, sem guardar IP</li>
+            <li>Organizações com papéis de dono, admin, membro e visualizador</li>
+          </ul>
+          <p style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 0">
+            <a
+              href="/login"
+              style="background: #745ab8; color: #ffffff; font-weight: 700; padding: 13px 26px; border-radius: 999px; text-decoration: none"
+              >Entrar</a
+            >
+            <a
+              href="/signup"
+              style="border: 1px solid var(--border, #ddd5c8); color: var(--text, #2a2733); font-weight: 700; padding: 13px 26px; border-radius: 999px; text-decoration: none"
+              >Criar conta</a
+            >
+          </p>
+          <p style="margin: 32px 0 0; font-size: 0.85rem; color: var(--muted, #544f61)">
+            © 2027 · desenvolvido por
+            <a href="https://marketingcore.com.br" style="color: #745ab8; font-weight: 700"
+              >Marketing Core</a
+            >
+          </p>
+        </div>
+      </main>
     </div>
     <script type="module" src="/src/app/main.tsx"></script>
   </body>

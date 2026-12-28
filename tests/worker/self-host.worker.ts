@@ -89,6 +89,29 @@ describe.runIf(!RDYRCT_SITE)("a self-hosted build", () => {
     expect(markdownPage(url, "text/markdown")).toBeNull();
   });
 
+  it("gives the front door canonical and share-card tags under its own name", async () => {
+    const shell = () =>
+      new Response("<html><head><title>rdyrct</title></head><body></body></html>", {
+        headers: { "content-type": "text/html" },
+      });
+    const home = await withPageMeta(
+      shell(),
+      new URL("https://links.example.com/"),
+      "Acme links",
+    ).text();
+    expect(home).toContain('<link rel="canonical" href="https://links.example.com/" />');
+    expect(home).toContain('<meta property="og:title" content="Acme links" />');
+    expect(home).toContain('<meta name="robots" content="index, follow" />');
+
+    const login = await withPageMeta(
+      shell(),
+      new URL("https://links.example.com/login"),
+      "Acme links",
+    ).text();
+    expect(login).not.toContain('rel="canonical"');
+    expect(login).not.toContain("og:title");
+  });
+
   it("allows no rdyrct.com analytics script", () => {
     const csp = applySecurityHeaders(new Response("ok")).headers.get("content-security-policy");
 

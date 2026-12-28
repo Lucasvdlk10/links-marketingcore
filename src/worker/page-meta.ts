@@ -159,8 +159,35 @@ export function withPageMeta(
   const meta = pageMeta(url);
   if (!response.headers.get("content-type")?.includes("text/html")) return response;
   if (!RDYRCT_SITE) {
-    const rewriter = new HTMLRewriter().on("title", new Text(siteName || url.hostname));
+    const name = siteName || url.hostname;
+    const rewriter = new HTMLRewriter().on("title", new Text(name));
     if (url.pathname !== "/" && !appShell) rewriter.on("#root", new EmptyRoot());
+    // Only the front door is a public page in this copy, so only it carries
+    // canonical and share-card tags; app pages stay noindex (noindex.ts).
+    if (url.pathname === "/") {
+      const canonical = canonicalFor(url, "/");
+      const description =
+        "Encurtador de links e gerador de QR codes para equipes: links curtos no seu próprio domínio, QR codes personalizados e analytics de cliques sem armazenar IP.";
+      const head = [
+        `<link rel="canonical" href="${canonical}" />`,
+        `<meta name="robots" content="index, follow" />`,
+        `<meta property="og:type" content="website" />`,
+        `<meta property="og:site_name" content="${name}" />`,
+        `<meta property="og:locale" content="pt_BR" />`,
+        `<meta property="og:title" content="${name}" />`,
+        `<meta property="og:description" content="${description}" />`,
+        `<meta property="og:url" content="${canonical}" />`,
+        `<meta property="og:image" content="https://marketingcore.com.br/assets/img/marketing-core-mark.png" />`,
+        `<meta property="og:image:alt" content="${name}" />`,
+        `<meta name="twitter:card" content="summary" />`,
+        `<meta name="twitter:title" content="${name}" />`,
+        `<meta name="twitter:description" content="${description}" />`,
+        `<meta name="twitter:image" content="https://marketingcore.com.br/assets/img/marketing-core-mark.png" />`,
+      ].join("");
+      rewriter.on("head", {
+        element: (element) => void element.append(head, { html: true }),
+      });
+    }
     return rewriter.transform(response);
   }
   // The build bakes the landing page into index.html, the shell for every app route: left in, a signed-in reload paints the marketing page.

@@ -52,12 +52,25 @@ test("nothing in the page reports to rdyrct.com or claims its address", async ({
   expect(html).not.toContain("og:image");
 });
 
-test("crawlers are asked to stay out, and rdyrct.com's guides are gone", async ({ request }) => {
-  expect(await (await request.get("/robots.txt")).text()).toContain("Disallow: /");
+test("crawlers get this copy's own robots, sitemap and llms files", async ({ request }) => {
+  const robots = await (await request.get("/robots.txt")).text();
+  expect(robots).toContain("Allow: /");
+  expect(robots).toContain("Disallow: /api/");
+  expect(robots).toContain("Sitemap: https://links.marketingcore.com.br/sitemap.xml");
   for (const path of ["/sitemap.xml", "/llms.txt"]) {
     const body = await (await request.get(path)).text();
     expect(body, path).not.toContain("rdyrct.com");
+    expect(body, path).toContain("links.marketingcore.com.br");
   }
+});
+
+test("the front door explains the product without JavaScript", async ({ request }) => {
+  const html = await (await request.get("/")).text();
+  expect(html).toContain("Marketing Core");
+  expect(html).toContain("Links curtos e QR codes com a sua marca.");
+  expect(html).toContain('href="/login"');
+  expect(html).toContain('rel="canonical"');
+  expect(html).toContain("og:title");
 });
 
 test("the icons the MCP server names are served from the copy's own host", async ({ request }) => {
