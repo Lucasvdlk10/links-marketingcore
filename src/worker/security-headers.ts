@@ -17,7 +17,7 @@ const PEERPUSH = RDYRCT_SITE ? "https://peerpush.com" : "";
 const LAUNCHSTAG = RDYRCT_SITE ? "https://launchstag.com" : "";
 const BETTERLAUNCH = RDYRCT_SITE ? "https://www.betterlaunch.co" : "";
 
-const TURNSTILE = "https://challenges.cloudflare.com";
+const TURNSTILE = "https://challenges.cloudflare.com"; const GTM = "https://www.googletagmanager.com"; /* GTM-P9J9LKF7 */ const GA = "https://*.google-analytics.com https://*.analytics.google.com";
 
 const directive = (...parts: string[]) => parts.filter(Boolean).join(" ");
 
@@ -34,7 +34,7 @@ const THEME_INIT_HASH = "'sha256-WT7DRSIUPW1UJ8Sl+CccEgo69mkW5WedEO/xrvrD5hQ='";
 function buildCsp(turnstile: string): string {
   const scriptSrc = import.meta.env.DEV
     ? directive("script-src 'self' 'unsafe-inline'", POSTHOG, STATS, turnstile)
-    : directive("script-src 'self'", THEME_INIT_HASH, POSTHOG, STATS, turnstile);
+    : directive("script-src 'self'", THEME_INIT_HASH, POSTHOG, STATS, GTM, turnstile);
   return [
     "default-src 'self'",
     scriptSrc,
@@ -42,7 +42,7 @@ function buildCsp(turnstile: string): string {
     directive("img-src 'self' data:", POSTHOG, FAZIER, PEERPUSH, LAUNCHSTAG, BETTERLAUNCH),
     "font-src 'self'",
     directive("connect-src 'self'", POSTHOG, SENTRY, STATS),
-    ...(turnstile ? [directive("frame-src", turnstile)] : []),
+    ...(turnstile ? [directive("frame-src", GTM, turnstile)] : []),
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
