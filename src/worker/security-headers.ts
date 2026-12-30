@@ -39,7 +39,7 @@ function buildCsp(turnstile: string): string {
     "default-src 'self'",
     scriptSrc,
     "style-src 'self' 'unsafe-inline'",
-    directive("img-src 'self' data:", POSTHOG, FAZIER, PEERPUSH, LAUNCHSTAG, BETTERLAUNCH),
+    directive("img-src 'self' data:", GTM, GA, POSTHOG, FAZIER, PEERPUSH, LAUNCHSTAG, BETTERLAUNCH),
     "font-src 'self'",
     directive("connect-src 'self'", POSTHOG, SENTRY, STATS, GTM, GA),
     directive("frame-src", GTM, turnstile),
